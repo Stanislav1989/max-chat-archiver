@@ -62,14 +62,21 @@ function Invoke-GitHub {
 
 # --- 1. описание, домашняя ссылка, темы -------------------------------------
 Write-Host 'Обновляю описание, ссылку и темы...' -ForegroundColor Cyan
-$repoInfo = Invoke-GitHub -Method Patch -Uri "https://api.github.com/repos/$Owner/$Repo" -Payload @{
-    description = 'Firefox extension: exports a MAX (web.max.ru) chat with all messages, photos and files into a single offline HTML archive. Free, no limits on chat size.'
-    homepage    = 'https://addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max/'
-    topics      = @('firefox-extension', 'webextension', 'max', 'messenger', 'archive', 'export', 'offline-first')
+try {
+    $repoInfo = Invoke-GitHub -Method Patch -Uri "https://api.github.com/repos/$Owner/$Repo" -Payload @{
+        description = 'Firefox extension: exports a MAX (web.max.ru) chat with all messages, photos and files into a single offline HTML archive. Free, no limits on chat size.'
+        homepage    = 'https://addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max/'
+        topics      = @('firefox-extension', 'webextension', 'max', 'messenger', 'archive', 'export', 'offline-first')
+    }
+    Write-Host ('  description: ' + $repoInfo.description)
+    Write-Host ('  homepage   : ' + $repoInfo.homepage)
+    Write-Host ('  topics     : ' + ($repoInfo.topics -join ', '))
 }
-Write-Host ('  description: ' + $repoInfo.description)
-Write-Host ('  homepage   : ' + $repoInfo.homepage)
-Write-Host ('  topics     : ' + ($repoInfo.topics -join ', '))
+catch {
+    Write-Warning 'Не удалось изменить описание, ссылку и темы репозитория.'
+    Write-Host  '  Причина: у токена нет права Administration (Read and write) для этого репозитория.' -ForegroundColor Yellow
+    Write-Host  '  Это не мешает создать релиз — продолжаю. Темы и описание можно вписать вручную в About.' -ForegroundColor Yellow
+}
 
 # --- 2. релиз ----------------------------------------------------------------
 $notesPath = Join-Path $root 'store\release-notes-1.2.2.md'
@@ -77,18 +84,26 @@ $notes = if (Test-Path $notesPath) { Get-Content $notesPath -Raw -Encoding UTF8 
 
 $release = $null
 try {
-    $release = Invoke-GitHub -Method Get -Uri "https://api.github.com/repos/$Owner/$Repo/releases/tags/$Tag"
-    Write-Host "Релиз $Tag уже существует." -ForegroundColor Yellow
+    try {
+        $release = Invoke-GitHub -Method Get -Uri "https://api.github.com/repos/$Owner/$Repo/releases/tags/$Tag"
+        Write-Host "Релиз $Tag уже существует." -ForegroundColor Yellow
+    }
+    catch {
+        Write-Host "Создаю релиз $Tag..." -ForegroundColor Cyan
+        $release = Invoke-GitHub -Method Post -Uri "https://api.github.com/repos/$Owner/$Repo/releases" -Payload @{
+            tag_name   = $Tag
+            name       = '1.2.2'
+            body       = $notes
+            draft      = $false
+            prerelease = $false
+        }
+    }
 }
 catch {
-    Write-Host "Создаю релиз $Tag..." -ForegroundColor Cyan
-    $release = Invoke-GitHub -Method Post -Uri "https://api.github.com/repos/$Owner/$Repo/releases" -Payload @{
-        tag_name   = $Tag
-        name       = '1.2.2'
-        body       = $notes
-        draft      = $false
-        prerelease = $false
-    }
+    Write-Warning 'Не удалось создать релиз.'
+    Write-Host '  Нужно право Contents: Read and write (fine-grained) или scope repo (classic).' -ForegroundColor Yellow
+    Write-Host ('  Ответ GitHub: ' + $_.Exception.Message) -ForegroundColor DarkGray
+    return
 }
 Write-Host ('  релиз: ' + $release.html_url)
 
