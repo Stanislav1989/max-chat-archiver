@@ -1,6 +1,7 @@
 # Тексты для карточки на addons.mozilla.org
 
-Карточка: https://addons.mozilla.org/ru/firefox/addon/max-chat-archiver/
+Карточка: https://addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max/
+Прямая ссылка на подписанный файл: https://addons.mozilla.org/firefox/downloads/latest/архивация-чатов-в-max/latest.xpi
 
 Готовые формулировки для формы «Отправить новое дополнение». Можно копировать как есть.
 
