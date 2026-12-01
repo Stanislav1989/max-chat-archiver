@@ -11,3 +11,4 @@ dist/
 *.tmp
 .DS_Store
 Thumbs.db
+.gh-token
