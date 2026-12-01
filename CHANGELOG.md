@@ -1,5 +1,11 @@
 # Changelog
 
+## Публикация — 2026-12-01
+
+- Версия 1.2.2 прошла автоматический скрининг Mozilla и опубликована в каталоге: [addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max](https://addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max/).
+- Подписанный `.xpi` отдаётся карточкой и по прямой ссылке `https://addons.mozilla.org/firefox/downloads/latest/архивация-чатов-в-max/latest.xpi`.
+- Версия остаётся доступной для ручной проверки Mozilla в любое время.
+
 ## 1.2.2 — 2026-11-25
 
 - Панель расширения собирается через DOM API вместо `innerHTML` — снято предупреждение AMO «Unsafe assignment to innerHTML».

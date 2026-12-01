@@ -1,5 +1,7 @@
 # MAX Chat Archiver
 
+[![Mozilla Add-on](https://img.shields.io/amo/v/%D0%B0%D1%80%D1%85%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D1%8F-%D1%87%D0%B0%D1%82%D0%BE%D0%B2-%D0%B2-max?label=addons.mozilla.org&logo=firefoxbrowser)](https://addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max/)
+[![Users](https://img.shields.io/amo/users/%D0%B0%D1%80%D1%85%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D1%8F-%D1%87%D0%B0%D1%82%D0%BE%D0%B2-%D0%B2-max?label=%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9)](https://addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max/)
 [![CI](https://github.com/Stanislav1989/max-chat-archiver/actions/workflows/ci.yml/badge.svg)](https://github.com/Stanislav1989/max-chat-archiver/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -11,6 +13,7 @@
 
 ## Распространение
 
+- **Опубликовано в каталоге.** Версия 1.2.2 одобрена Mozilla 1 декабря 2026 года и доступна на [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/архивация-чатов-в-max/). Обновления приходят автоматически.
 - **Как есть.** Проект распространяется «как есть», без гарантий и без поддержки по SLA — см. [LICENSE](LICENSE). Это локальный инструмент: за ним не стоит серверов, аккаунтов и подписок.
 - **Бесплатно.** Ни платных тарифов, ни «Pro»-версии, ни пробных периодов. Донаты не нужны: «на кофе и чай» переводить не надо. Если хочется помочь — пришлите отчёт о баге или срез DOM для новой разметки MAX.
 - **Без лимитов на объём переписки.** Расширение не ограничивает число сообщений, участников или чатов и не просит «разблокировать» большие архивы. Ограничения только технические: сколько истории отдаёт сервер MAX, свободная память браузера и настройки в панели — максимальный размер файла (по умолчанию 100 МБ) и общий лимит архива (800 МБ). Оба поля меняются, а `0` отключает ограничение.
